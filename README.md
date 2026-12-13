@@ -1,126 +1,149 @@
-# 🎯 Pytajka - Multiplayer Quiz Game
+# 🎯 Pytajka
 
-[![Node.js](https://img.shields.io/badge/Node.js-20%2B-green)](https://nodejs.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-18%2B-green)](https://nodejs.org/)
 [![React](https://img.shields.io/badge/React-18-blue)](https://reactjs.org/)
 [![Socket.io](https://img.shields.io/badge/Socket.io-4.7-black)](https://socket.io/)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Nowoczesna aplikacja quizowa w stylu telewizyjnego show, umożliwiająca rozgrywkę dla wielu graczy jednocześnie. Gra składa się z dwóch interfejsów - głównego ekranu wyświetlanego na TV oraz aplikacji mobilnej dla graczy.
+**Interaktywny teleturniej dla Ciebie i Twoich znajomych.** Jeden ekran na TV, reszta gra telefonami — jak familijny teleturniej, tylko że prowadzi go animowany, złośliwie dowcipny prowadzący, a gracze mogą się nawzajem sabotować w trakcie gry.
+
+Odpalasz TV + telefony w tej samej sieci Wi-Fi, gracze skanują kod QR i gra się zaczyna — bez instalowania czegokolwiek na telefonie.
+
+## 📸 Jak to wygląda
+
+| Lobby + kod QR | Dołączanie z telefonu |
+|---|---|
+| ![Lobby](docs/screenshots/01-lobby.png) | ![Dołączanie](docs/screenshots/02-join.png) |
+
+| Głosowanie na kategorię | Pytanie na TV |
+|---|---|
+| ![Głosowanie](docs/screenshots/03-category-vote.png) | ![Pytanie TV](docs/screenshots/04-question-tv.png) |
+
+| Pytanie na telefonie | Karta sabotażu |
+|---|---|
+| ![Pytanie mobile](docs/screenshots/05-question-mobile.png) | ![Sabotaż](docs/screenshots/06-sabotage.png) |
+
+| Wyniki rundy | Podium |
+|---|---|
+| ![Ranking po rundzie](docs/screenshots/07-round-summary.png) | ![Podium](docs/screenshots/08-podium.png) |
 
 ## 🎮 Funkcjonalności
 
-### 🖥️ Interfejs TV (Host)
-- **Elegancki interfejs główny** - nowoczesny design z gradientami i animacjami
-- **System sesji** - generowanie kodów QR do łatwego dołączania graczy
-- **Real-time gameplay** - natychmiastowe wyświetlanie odpowiedzi graczy
-- **Show-style layout** - kolumny odpowiedzi z wyświetlaniem graczy w czasie rzeczywistym
-- **System punktacji** - punkty za poprawność + bonus za szybkość odpowiedzi
-- **Statystyki na żywo** - liczba odpowiedzi, pozostały czas, wyniki
+### 🖥️ Interfejs TV (host)
+- Lobby z kodem gry, kodem QR i listą dołączających graczy w czasie rzeczywistym
+- **Prof. Pytajek** — animowany prowadzący z własnymi komentarzami do każdej fazy gry (setki wariantów tekstu), regulowaną częstotliwością komentarzy, głosem (synteza mowy) i trzema poziomami humoru: grzeczny / z jajem / chamski 🌶️
+- Głosowanie graczy na kategorię pytań przed każdą rundą
+- Show-style ekran pytania: kolorowe kafle odpowiedzi, licznik czasu, śledzenie kto już odpowiedział
+- Ranking po każdej rundzie i wielki finał z podium (złoto/srebro/brąz) i konfetti
+- Konfigurowalna liczba rund i pytań na rundę przed startem gry
 
-### 📱 Aplikacja Mobilna (Gracze)
-- **Łatwe dołączanie** - skanowanie QR kodu lub wpisanie kodu sesji
-- **Personalizacja** - wybór nicku i awatara (emoji)
-- **Intuicyjny interfejs** - duże przyciski odpowiedzi, czytelny design
-- **Podgląd wyników** - natychmiastowe informacje o poprawności odpowiedzi
-- **Responsive design** - działa na wszystkich urządzeniach mobilnych
+### 📱 Aplikacja mobilna (gracze)
+- Dołączanie przez zeskanowanie kodu QR lub ręczne wpisanie kodu gry
+- Wybór nicku i awatara — emoji albo własne selfie zrobione telefonem (z lekkim efektem "AI")
+- Duże, czytelne kafle odpowiedzi z ochroną przed przypadkowym stuknięciem
+- Natychmiastowy feedback po każdym pytaniu (poprawna/błędna odpowiedź, zdobyte punkty, bonus za szybkość)
+- Odporność na utratę połączenia — telefon wraca do gry po zgaszeniu ekranu czy zerwaniu Wi-Fi
 
-### 🧠 System Pytań
-- **Baza 339+ pytań** w 7 kategoriach:
-  - 🏛️ Historia Polski (38 pytań)
-  - 🗺️ Geografia Polski (30 pytań)
-  - 🎭 Kultura Polska (10 pytań)
-  - ⚽ Sport Polski (16 pytań)
-  - 🔬 Nauka i Wynalazki (219 pytań)
-  - 🎬 Rozrywka Polska (25 pytań)
-  - 🌍 Geografia Świata (1 pytanie)
+### 😈 Karty sabotażu
+Każdy gracz dostaje losowe karty, które może rzucić na przeciwnika w trakcie gry — ofiara musi najpierw przejść minigrę, zanim odpowie na pytanie:
 
-- **Pytania wizualne** - mapy geograficzne, zdjęcia
-- **Wyjaśnienia** - dodatkowe informacje po każdej odpowiedzi
-- **Automatyczne ładowanie** - system automatycznie wykrywa nowe pliki z pytaniami
+| Karta | Minigra |
+|---|---|
+| 🌫️ Mgła | zetrzyj zasłonę, żeby zobaczyć odpowiedzi |
+| 🫧 Bąbelki | poprzebijaj bąbelki zanim znikną |
+| 🧮 Szybka matma | rozwiąż serię szybkich działań |
+| 👆 Klikacz | klikaj w przycisk na czas |
+| 🔢 Kolejność | ułóż elementy we właściwej kolejności |
+| 🏃 Uciekinier | złap uciekający cel |
+
+### 🧠 System pytań
+- **3029+ pytań** w **33 kategoriach** (historia, geografia, sport, film, muzyka, technologia, kosmos, mitologia, PRL, język polski, kuchnia, moda i wiele innych)
+- Pytania wizualne z obrazkami (np. mapy geograficzne)
+- Wyjaśnienia dodawane po odpowiedzi
+- Pytania wczytywane automatycznie ze wszystkich plików JSON w katalogu `questions/` — wrzucenie nowego pliku wystarczy, żeby pula pytań się powiększyła
+- System pilnuje, żeby ta sama grupa pytań nie powtarzała się zbyt szybko w kolejnych grach
 
 ## 🚀 Szybki start
 
 ### Wymagania
-- Node.js 18+ 
-- npm lub yarn
-- Nowoczesna przeglądarka
-- Sieć lokalna (dla gry wieloosobowej)
+- Node.js 18+
+- npm
+- Urządzenia (TV/laptop + telefony) w tej samej sieci lokalnej
 
 ### Instalacja i uruchomienie
 
-1. **Sklonuj repozytorium**
 ```bash
-git clone https://github.com/your-username/pytajka.git
+git clone https://github.com/KamKubicki/pytajka.git
 cd pytajka
+npm run install:all
 ```
 
-2. **Zainstaluj zależności i uruchom**
+Uruchomienie wszystkiego naraz (backend + TV + mobile):
 
-**Backend** (port 3001):
 ```bash
-cd backend
-npm install
 npm run dev
 ```
 
-**Interfejs TV** (port 3000):
+Albo osobno, w trzech terminalach:
+
 ```bash
-cd frontend-tv
-npm install
-npm run dev
+cd backend && npm run dev          # http://localhost:3001
+cd frontend-tv && npm run dev      # http://localhost:3000
+cd frontend-mobile && npm run dev  # http://localhost:3002
 ```
 
-**Aplikacja Mobilna** (port 3002):
-```bash
-cd frontend-mobile
-npm install
-npm run dev
-```
-
-### Dostęp do aplikacji:
-- **TV Interface**: http://localhost:3000
-- **Mobile App**: http://localhost:3002  
+### Dostęp do aplikacji
+- **Interfejs TV (host)**: http://localhost:3000 — otwórz na komputerze/TV podłączonych do rzutnika
+- **Aplikacja mobilna**: http://localhost:3002 — adres, pod którym dołączają gracze (telefony dostają go automatycznie przez kod QR)
 - **Backend API**: http://localhost:3001
+
+> Grając z telefonów w sieci lokalnej (nie na `localhost`), upewnij się, że telefony i komputer hosta są w tej samej sieci Wi-Fi. Zobacz [`HTTPS_SETUP.md`](HTTPS_SETUP.md), jeśli potrzebujesz dostępu do kamery (selfie) przez HTTPS.
 
 ## 🎮 Jak grać
 
-1. **Host** otwiera interfejs TV w przeglądarce
-2. **Tworzy nową sesję** - generuje się kod QR i kod sesji  
-3. **Gracze** skanują QR kod lub wchodzą na adres mobilny i wpisują kod
-4. **Wybierają nick i awatar** (emoji)
-5. **Host startuje grę** gdy wszyscy są gotowi
-6. **Gracze odpowiadają** na pytania na swoich telefonach
-7. **Wyniki** wyświetlają się na głównym ekranie w czasie rzeczywistym
-8. **Punktacja** - 100 pkt za poprawną odpowiedź + bonus za szybkość (max 100 pkt)
+1. **Host** otwiera interfejs TV w przeglądarce — gra od razu tworzy nową sesję z kodem i kodem QR
+2. **Gracze** skanują kod QR (lub wchodzą na adres mobilny i wpisują kod ręcznie)
+3. Wybierają nick i awatar (emoji albo selfie)
+4. **Host** ustawia liczbę rund/pytań i klika "Start gry"
+5. Przed każdą rundą gracze **głosują na kategorię**
+6. **Gracze odpowiadają** na pytania na telefonach (15 s na pytanie), mogą też rzucić kartę sabotażu na przeciwnika
+7. Punktacja: 100 pkt za poprawną odpowiedź + bonus za szybkość
+8. Po ostatniej rundzie — **podium** i zwycięzca na ekranie TV
 
 ## 🏗️ Architektura
 
 ```
 pytajka/
-├── backend/              # Serwer Node.js + Socket.io
-│   ├── server.js        # Główny plik serwera
-│   ├── game.js          # Logika gry i sesji
-│   ├── socket.js        # Obsługa WebSocket
-│   ├── routes.js        # API routes
-│   └── utils.js         # Narzędzia pomocnicze
-├── frontend-tv/         # Interfejs dla TV/projektora  
-│   ├── src/
-│   │   ├── components/  # Komponenty React
-│   │   ├── index.css    # Style CSS
-│   │   └── App.jsx      # Główny komponent
-├── frontend-mobile/     # Aplikacja mobilna
-│   ├── src/
-│   │   ├── components/  # Komponenty React
-│   │   └── App.jsx      # Główny komponent
-└── questions/           # Baza pytań (JSON)
-    ├── baza-pytan-500plus.json
-    ├── natural_earth_geography.json
-    └── ...
+├── backend/                 # Serwer Node.js + Socket.io
+│   ├── server.js            # Punkt wejścia HTTP/Socket.io
+│   ├── game.js               # Logika sesji, rund, pytań, sabotażu i punktacji
+│   ├── socket.js             # Obsługa zdarzeń WebSocket
+│   ├── routes.js             # REST API (np. sprawdzanie kodu sesji)
+│   ├── validation.js          # Walidacja danych wejściowych i typy sabotażu
+│   └── utils.js
+├── frontend-tv/              # Interfejs dla TV/projektora
+│   └── src/
+│       ├── components/        # Lobby, Question, CategoryVote, Podium, Host (Prof. Pytajek)...
+│       ├── hostLines*.js      # Baza komentarzy prowadzącego
+│       └── sabotage.js
+├── frontend-mobile/          # Aplikacja mobilna graczy
+│   └── src/
+│       ├── components/        # JoinScreen, QuestionScreen, SabotagePanel...
+│       └── minigames/         # Mgła, Bąbelki, Szybka matma, Klikacz, Kolejność, Uciekinier
+└── questions/                 # Baza pytań (pliki JSON, wczytywane automatycznie)
 ```
 
 ## 🔧 Stack technologiczny
 
 - **Backend**: Node.js, Express, Socket.io, UUID, QRCode
-- **Frontend**: React, Vite, Socket.io-client
+- **Frontend**: React 18, Vite, Socket.io-client, React Router (mobile)
 - **Styling**: Vanilla CSS z gradientami i animacjami
 - **Real-time**: WebSockets (Socket.io)
+
+## 📋 Backlog
+
+Pomysły i planowane funkcje (tryb drużynowy, własne zestawy pytań, poziomy trudności i inne) są opisane w [`BACKLOG.md`](BACKLOG.md).
+
+## 📄 Licencja
+
+[MIT](LICENSE)
