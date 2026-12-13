@@ -3,14 +3,25 @@ import io from 'socket.io-client';
 import { GameContext, EMPTY_VOTE } from '../contexts/GameContext.jsx';
 import { normalizeSabotage, sabotageFromPlayers } from '../sabotage';
 
+// Matches the private LAN ranges used for local dev play (TV host screen on the home network).
+const isLanIP = (host) =>
+  /^192\.168\.\d+\.\d+$/.test(host) ||
+  /^10\.\d+\.\d+\.\d+$/.test(host) ||
+  /^172\.(1[6-9]|2\d|3[01])\.\d+\.\d+$/.test(host);
+
 const getBackendURL = () => {
   const envUrl = import.meta.env.VITE_BACKEND_URL;
   if (envUrl) return envUrl.replace(/\/$/, '');
   const currentHost = window.location.hostname;
-  if (currentHost !== 'localhost' && currentHost !== '127.0.0.1') {
-    return `http://${currentHost}:3001`;
+  if (currentHost === 'localhost' || currentHost === '127.0.0.1' || isLanIP(currentHost)) {
+    // Local dev: backend runs as its own dev server on a separate port.
+    return currentHost === 'localhost' || currentHost === '127.0.0.1'
+      ? 'http://localhost:3001'
+      : `http://${currentHost}:3001`;
   }
-  return 'http://localhost:3001';
+  // Served behind a reverse proxy / single public hostname (e.g. Cloudflare Tunnel):
+  // the backend is served from the same origin, not a separate port.
+  return `${window.location.protocol}//${window.location.host}`;
 };
 
 const SOCKET_URL = getBackendURL();

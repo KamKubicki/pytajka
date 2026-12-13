@@ -24,7 +24,12 @@ function initializeSocket(server) {
         if (/^https?:\/\/(localhost|127\.0\.0\.1)$/.test(origin)) {
           return callback(null, true);
         }
-        
+
+        // Defense in depth: explicitly allow the production public hostname.
+        if (origin === 'https://pytajka.kubicki.ovh') {
+          return callback(null, true);
+        }
+
         console.log('Socket CORS blocked origin:', origin);
         return callback(new Error('Not allowed by CORS'));
       },

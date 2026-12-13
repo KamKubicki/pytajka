@@ -1,7 +1,12 @@
 const express = require('express');
 const cors = require('cors');
+const path = require('path');
 
 const app = express();
+
+// Behind Cloudflare Tunnel / any reverse proxy: honor X-Forwarded-Proto and
+// X-Forwarded-For so req.protocol and req.ip reflect the real client, not the proxy hop.
+app.set('trust proxy', true);
 
 // Security headers
 app.use((req, res, next) => {
@@ -35,7 +40,13 @@ app.use(cors({
     if (/^https?:\/\/(localhost|127\.0\.0\.1)$/.test(origin)) {
       return callback(null, true);
     }
-    
+
+    // Defense in depth: explicitly allow the production public hostname.
+    // (Same-origin requests already skip this check entirely since `origin` is absent.)
+    if (origin === 'https://pytajka.kubicki.ovh') {
+      return callback(null, true);
+    }
+
     console.log('CORS blocked origin:', origin);
     return callback(new Error('Not allowed by CORS'));
   },

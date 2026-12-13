@@ -3,7 +3,7 @@ const router = express.Router();
 const { v4: uuidv4 } = require('uuid');
 const QRCode = require('qrcode');
 const { GameSession, gameSessions, questionsDatabase, gameQuestions, usedQuestionsHistory } = require('./game');
-const { getLocalIP } = require('./utils');
+const { getLocalIP, isLocalOrLanHost } = require('./utils');
 const { validateSessionId } = require('./validation');
 
 router.post('/session/create', (req, res) => {
@@ -47,7 +47,19 @@ router.get('/session/:sessionId/qr', async (req, res) => {
     }
     
     const localIP = getLocalIP();
-    const joinUrl = `http://${localIP}:3002/join/${sessionId}`;
+    const hostHeader = req.get('host') || '';
+    const hostname = hostHeader.split(':')[0];
+
+    let joinUrl;
+    if (isLocalOrLanHost(hostname)) {
+      // Local dev: three separate dev servers, mobile frontend is its own server on :3002.
+      joinUrl = `http://${localIP}:3002/join/${sessionId}`;
+    } else {
+      // Deployed behind a reverse proxy / tunnel on a single public hostname: everything is
+      // served by this same backend, with frontend-mobile mounted under the /m prefix.
+      joinUrl = `${req.protocol}://${hostHeader}/m/join/${sessionId}`;
+    }
+
     const qrCode = await QRCode.toDataURL(joinUrl);
     res.json({ qrCode, joinUrl, localIP });
   } catch (error) {

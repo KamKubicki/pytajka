@@ -1,0 +1,14 @@
+node_modules
+**/node_modules
+.git
+dist
+**/dist
+build
+**/build
+*.log
+.DS_Store
+docs
+geodata
+ssl
+*.py
+requirements.txt
